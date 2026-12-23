@@ -1,18 +1,19 @@
+
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8080/api',
+  baseURL: import.meta.env.VITE_API_URL || 'https://three-employee-management-leave-tracking.onrender.com/api',
   headers: { 'Content-Type': 'application/json' }
 })
 
-// Attach the signed JWT to every protected API request.
+// Attach JWT token to protected requests.
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('employee_portal_token')
   if (token) config.headers.Authorization = `Bearer ${token}`
   return config
 })
 
-// If a previously authenticated request receives 401, clear the expired/invalid token.
+// Handle expired or invalid JWT.
 api.interceptors.response.use(
   (response) => response,
   (error) => {
